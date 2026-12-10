@@ -2,10 +2,8 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_URL } from '@/lib/contact'
 
-/* Replace with real handles */
-const WHATSAPP_NUMBER = '5511999999999'
-const INSTAGRAM_HANDLE = 'nefi.ink'
 
 function InstagramIcon() {
   return (
@@ -28,103 +26,79 @@ export default function Contact() {
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="contact" className="relative py-28 md:py-40 px-6 overflow-hidden">
+    <section id="contact" className="relative py-24 md:py-36 px-6 overflow-hidden scroll-mt-16">
 
-      {/* Ghost "INK" watermark */}
+      {/* Marca d'água "INK" */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
         aria-hidden
       >
         <span
           className="font-display font-black text-[#c41e1e] leading-none"
-          style={{ fontSize: 'clamp(8rem, 28vw, 22rem)', opacity: 0.025 }}
+          style={{ fontSize: 'clamp(8rem, 28vw, 22rem)', opacity: 0.03 }}
         >
           INK
         </span>
       </div>
 
-      {/* Top border */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1a1a1a] to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1f1d1b] to-transparent" />
 
       <div ref={ref} className="max-w-3xl mx-auto text-center relative">
 
-        {/* Label */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6 }}
-          className="flex items-center justify-center gap-4 mb-8"
-        >
-          <div className="w-10 h-px bg-[#c41e1e]" />
-          <span className="font-mono text-[9px] text-[#c41e1e] uppercase tracking-[0.4em]">Contact</span>
-          <div className="w-10 h-px bg-[#c41e1e]" />
-        </motion.div>
-
-        {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display leading-tight text-[#e8e0d0]"
-          style={{ fontSize: 'clamp(2.8rem, 8vw, 5.5rem)' }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display leading-[1.05] text-[#e8e0d0] [text-wrap:balance]"
+          style={{ fontSize: 'clamp(2.6rem, 7vw, 5rem)' }}
         >
-          Book your
-          <br />
-          <span className="text-[#c41e1e]">session</span>
+          Agende sua sessão
         </motion.h2>
 
-        {/* Subtext */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.9, delay: 0.3 }}
-          className="font-serif italic text-xl text-[#7a7060] mt-6 mb-14 max-w-lg mx-auto leading-relaxed"
+          transition={{ duration: 0.9, delay: 0.2 }}
+          className="font-serif italic text-[1.3125rem] text-[#958a78] mt-6 mb-12 max-w-[30em] mx-auto leading-[1.6]"
         >
-          Every tattoo starts with a conversation. Tell me about your idea
-          and let's create something unique together.
+          Toda tatuagem começa com uma conversa. Me conte sua ideia e vamos criar
+          algo único juntos.
         </motion.p>
 
-        {/* CTA buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.45 }}
+          transition={{ duration: 0.8, delay: 0.35 }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          {/* WhatsApp — primary */}
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex items-center justify-center gap-3 px-10 py-4 bg-[#c41e1e] text-[#e8e0d0] font-mono text-[10px] uppercase tracking-[0.3em] overflow-hidden transition-all duration-300 hover:bg-transparent border border-[#c41e1e]"
+            className="flex items-center justify-center gap-3 px-9 py-3.5 bg-[#c41e1e] border border-[#c41e1e] text-[#e8e0d0] font-serif font-semibold text-lg tracking-[0.02em] hover:bg-[#a51818] hover:border-[#a51818] transition-colors duration-300"
           >
-            <span className="absolute inset-0 bg-[#c41e1e] translate-x-0 group-hover:-translate-x-full transition-transform duration-400 ease-in-out" />
-            <span className="relative flex items-center gap-3">
-              <WhatsAppIcon />
-              WhatsApp
-            </span>
+            <WhatsAppIcon />
+            Chamar no WhatsApp
           </a>
 
-          {/* Instagram — secondary */}
           <a
-            href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 px-10 py-4 border border-[#e8e0d0]/20 text-[#e8e0d0]/60 font-mono text-[10px] uppercase tracking-[0.3em] hover:border-[#c41e1e] hover:text-[#c41e1e] transition-all duration-300"
+            className="flex items-center justify-center gap-3 px-9 py-3.5 border border-[#e8e0d0]/25 text-[#e8e0d0]/80 font-serif font-semibold text-lg tracking-[0.02em] hover:border-[#e8e0d0]/60 hover:text-[#e8e0d0] transition-colors duration-300"
           >
             <InstagramIcon />
             @{INSTAGRAM_HANDLE}
           </a>
         </motion.div>
 
-        {/* Note */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.65 }}
-          className="mt-14 font-mono text-[9px] text-[#4a4540] uppercase tracking-[0.25em]"
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="mt-12 font-serif text-base text-[#958a78]"
         >
-          By appointment only · Response within 24h
+          Atendimento só com horário marcado. Respondo em até 24 horas.
         </motion.p>
       </div>
     </section>

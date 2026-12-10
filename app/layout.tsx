@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Cinzel_Decorative, Cormorant_Garamond, Space_Mono } from 'next/font/google'
+import { Cinzel_Decorative, Cormorant_Garamond } from 'next/font/google'
+import MotionProvider from '@/components/MotionProvider'
 import './globals.css'
 
 const cinzel = Cinzel_Decorative({
@@ -11,38 +12,33 @@ const cinzel = Cinzel_Decorative({
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
 })
 
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-mono',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
-  title: 'Nefi.ink — Ramon Néfi | Blackwork & Sketch Tattoo',
+  metadataBase: new URL('https://gustavoareis.github.io'),
+  title: 'nefi.ink | Ramon Néfi, tatuagem blackwork e sketch',
   description:
-    'Tattoo studio specialized in Blackwork and Sketch art by Ramon Néfi.',
-  keywords: 'tattoo, blackwork, sketch, nefi.ink, ramon nefi',
+    'Portfólio de Ramon Néfi, tatuador especializado em blackwork e sketch. Veja os trabalhos e agende sua sessão pelo WhatsApp.',
+  keywords: 'tatuagem, tatuador, blackwork, sketch, tattoo, nefi.ink, ramon nefi',
   openGraph: {
-    title: 'Nefi.ink — Ramon Néfi',
-    description: 'Art that lives on skin.',
-    images: [{ url: '/images/profile/image1.jpg' }],
+    title: 'nefi.ink | Ramon Néfi',
+    description: 'Tatuagens blackwork e sketch por Ramon Néfi.',
+    locale: 'pt_BR',
+    type: 'website',
+    images: [{ url: '/nefi-ink/images/profile/image1.jpg' }],
   },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${cinzel.variable} ${cormorant.variable} ${spaceMono.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="pt-BR" className={`${cinzel.variable} ${cormorant.variable}`}>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   )
 }

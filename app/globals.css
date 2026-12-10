@@ -8,20 +8,22 @@
   --surface: #111111;
   --lift:    #161616;
   --text:    #e8e0d0;
-  --muted:   #7a7060;
-  --subtle:  #4a4540;
+  --muted:   #958a78; /* texto secundário: 5.8:1 sobre o preto */
+  --subtle:  #4a4540; /* só para linhas e detalhes, nunca para texto */
   --red:     #c41e1e;
-  --red-dim: #7a1212;
-  --gold:    #b8960c;
-  --border:  #1a1a1a;
+  --red-text:#e0393a; /* vermelho legível em texto pequeno */
+  --border:  #1f1d1b;
 }
 
 /* ─── Base ───────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
@@ -31,6 +33,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
 }
 
 /* ─── Film grain overlay ─────────────────────────────────────── */
@@ -47,7 +50,7 @@ body::after {
 }
 
 /* ─── Scrollbar ──────────────────────────────────────────────── */
-::-webkit-scrollbar        { width: 3px; }
+::-webkit-scrollbar        { width: 6px; }
 ::-webkit-scrollbar-track  { background: var(--black); }
 ::-webkit-scrollbar-thumb  { background: var(--red); border-radius: 0; }
 
@@ -57,67 +60,27 @@ body::after {
   color: var(--text);
 }
 
-/* ─── Custom cursor ─────────────────────────────────────────── */
-body { cursor: crosshair; }
-a, button { cursor: crosshair; }
-
-/* ─── Section divider ───────────────────────────────────────── */
-.ink-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0 auto;
-}
-.ink-divider::before,
-.ink-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--border));
-}
-.ink-divider::after {
-  background: linear-gradient(to left, transparent, var(--border));
+/* ─── Foco visível para navegação por teclado ────────────────── */
+:focus-visible {
+  outline: 1px solid var(--red-text);
+  outline-offset: 4px;
 }
 
 /* ─── Masonry ────────────────────────────────────────────────── */
 .masonry {
-  columns: 1;
-  column-gap: 0.75rem;
+  columns: 2;
+  column-gap: 0.5rem;
 }
-@media (min-width: 640px)  { .masonry { columns: 2; } }
+@media (min-width: 640px)  { .masonry { column-gap: 0.75rem; } }
 @media (min-width: 1024px) { .masonry { columns: 3; } }
 
 .masonry-item {
   break-inside: avoid;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   display: block;
+  width: 100%;
 }
-
-/* ─── Hero parallax ─────────────────────────────────────────── */
-.parallax-bg {
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
-@media (max-width: 768px) {
-  .parallax-bg {
-    background-attachment: scroll;
-  }
-}
-
-/* ─── Ink line animation ─────────────────────────────────────── */
-@keyframes inkDraw {
-  from { transform: scaleX(0); transform-origin: left; }
-  to   { transform: scaleX(1); transform-origin: left; }
-}
-.ink-line { animation: inkDraw 0.8s ease forwards; }
-
-/* ─── Vertical text ─────────────────────────────────────────── */
-.vertical-text {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-}
+@media (min-width: 640px) { .masonry-item { margin-bottom: 0.75rem; } }
 
 /* ─── Lightbox ───────────────────────────────────────────────── */
 .lightbox-open { overflow: hidden; }

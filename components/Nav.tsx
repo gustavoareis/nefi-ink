@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react'
 
 const links = [
-  { label: 'About',     href: '#about'     },
-  { label: 'Portfolio', href: '#portfolio'  },
-  { label: 'Contact',   href: '#contact'   },
+  { label: 'Sobre',     href: '#about'     },
+  { label: 'Portfólio', href: '#portfolio' },
+  { label: 'Contato',   href: '#contact'   },
 ]
 
 export default function Nav() {
@@ -14,77 +14,85 @@ export default function Nav() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const solid = scrolled || menuOpen
+
   return (
     <nav
+      aria-label="Principal"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'py-3 bg-[#080808]/90 backdrop-blur-md border-b border-[#1a1a1a]'
-          : 'py-6 bg-transparent'
+        solid
+          ? 'py-3 bg-[#080808]/90 backdrop-blur-md border-b border-[#1f1d1b]'
+          : 'py-6 bg-transparent border-b border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <a
           href="#"
-          className="font-display text-[#e8e0d0] text-xl tracking-wider hover:text-[#c41e1e] transition-colors duration-300"
+          className="font-display text-[#e8e0d0] text-xl tracking-wider hover:text-[#e0393a] transition-colors duration-300"
         >
           nefi<span className="text-[#c41e1e]">.</span>ink
         </a>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-10">
+        {/* Links (desktop) */}
+        <div className="hidden md:flex items-center gap-9">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="font-mono text-[10px] text-[#7a7060] hover:text-[#e8e0d0] transition-colors duration-300 uppercase tracking-[0.25em]"
+              className="font-serif font-semibold text-[1.0625rem] tracking-[0.03em] text-[#958a78] hover:text-[#e8e0d0] transition-colors duration-300"
             >
               {l.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="font-mono text-[10px] px-5 py-2.5 border border-[#c41e1e] text-[#c41e1e] hover:bg-[#c41e1e] hover:text-[#e8e0d0] transition-all duration-300 uppercase tracking-[0.25em]"
+            className="font-serif font-semibold text-[1.0625rem] tracking-[0.03em] px-5 py-1.5 border border-[#c41e1e] text-[#e8e0d0] hover:bg-[#c41e1e] transition-colors duration-300"
           >
-            Book
+            Agendar sessão
           </a>
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Hambúrguer (mobile) */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-1"
+          type="button"
+          className="md:hidden relative w-8 h-8 flex items-center justify-center"
           onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Menu"
+          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           <span
-            className={`block w-6 h-px bg-[#e8e0d0] transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2.5' : ''}`}
+            className={`absolute block w-6 h-px bg-[#e8e0d0] transition-transform duration-300 ${menuOpen ? 'rotate-45' : '-translate-y-[7px]'}`}
           />
           <span
-            className={`block w-6 h-px bg-[#e8e0d0] transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`}
+            className={`absolute block w-6 h-px bg-[#e8e0d0] transition-opacity duration-300 ${menuOpen ? 'opacity-0' : ''}`}
           />
           <span
-            className={`block w-6 h-px bg-[#e8e0d0] transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2.5' : ''}`}
+            className={`absolute block w-6 h-px bg-[#e8e0d0] transition-transform duration-300 ${menuOpen ? '-rotate-45' : 'translate-y-[7px]'}`}
           />
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Menu (mobile) */}
       <div
+        id="mobile-menu"
         className={`md:hidden transition-all duration-500 overflow-hidden ${
-          menuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
-        } bg-[#0e0e0e] border-t border-[#1a1a1a]`}
+          menuOpen ? 'max-h-80 opacity-100 visible' : 'max-h-0 opacity-0 invisible'
+        }`}
       >
-        <div className="flex flex-col px-6 py-6 gap-6">
+        <div className="flex flex-col px-6 pt-6 pb-4 gap-5">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setMenuOpen(false)}
-              className="font-mono text-xs text-[#7a7060] hover:text-[#c41e1e] transition-colors uppercase tracking-[0.25em]"
+              className="font-serif font-semibold text-xl text-[#958a78] hover:text-[#e8e0d0] transition-colors"
             >
               {l.label}
             </a>
@@ -92,9 +100,9 @@ export default function Nav() {
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="font-mono text-xs px-5 py-3 border border-[#c41e1e] text-[#c41e1e] text-center uppercase tracking-[0.25em]"
+            className="font-serif font-semibold text-lg px-5 py-3 mt-1 bg-[#c41e1e] text-[#e8e0d0] text-center"
           >
-            Book your session
+            Agendar sessão
           </a>
         </div>
       </div>
